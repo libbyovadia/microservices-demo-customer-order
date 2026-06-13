@@ -17,6 +17,7 @@ public class DtoMapper {
 
     public static CustomerDto CustomerToDto(Customer customer) {
         return new CustomerDto(
+                customer.getId(),
                 customer.getFirstName(),
                 customer.getLastName(),
                 customer.getAge(),

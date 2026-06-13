@@ -10,7 +10,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class CustomerService {
 
-    private CustomerRepo customerRepo;
+    private final CustomerRepo customerRepo;
+
+    public CustomerService(CustomerRepo customerRepo) {
+        this.customerRepo = customerRepo;
+    }
 
     public CustomerRepo getCustomerRepo() {
         return customerRepo;
@@ -28,7 +32,7 @@ public class CustomerService {
         return customerDto;
     }
 
-    public CustomerDto getCustomerById(Integer id) {
+    public CustomerDto getCustomerById(Long id) {
         return customerRepo.findById(id)
                 .map(DtoMapper::CustomerToDto)
                 .orElseThrow(() -> new CustomerNotFoundException(id));
